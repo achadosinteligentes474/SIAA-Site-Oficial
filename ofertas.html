@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Ofertas | SIAA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: #ffffff;
+}
+
+header {
+    padding: 35px 20px;
+    text-align: center;
+    background: #080808;
+    border-bottom: 1px solid #d4af37;
+}
+
+.marca {
+    color: #e8c66b;
+    font-size: 45px;
+    font-weight: bold;
+    letter-spacing: 6px;
+}
+
+h1 {
+    color: #e8c66b;
+    font-size: 27px;
+}
+
+.subtitulo {
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+#busca {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: #202020;
+    color: white;
+    font-size: 16px;
+}
+
+.categorias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.categorias button {
+    background: #202020;
+    color: #e8c66b;
+    border: 1px solid #d4af37;
+    border-radius: 25px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.categorias button.ativo {
+    background: #e8c66b;
+    color: #121212;
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.produto {
+    background: #1c1c1c;
+    border: 1px solid #39332a;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.produto img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+.produto h2 {
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+.codigo {
+    color: #e8c66b;
+    font-size: 13px;
+}
+
+.preco {
+    color: #dddddd;
+    font-size: 15px;
+}
+
+.comprar {
+    display: block;
+    background: #e8c66b;
+    color: #121212;
+    padding: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.aviso {
+    font-size: 13px;
+    color: #bbbbbb;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid #39332a;
+    color: #bbbbbb;
+    font-size: 13px;
+}
+
+footer a {
+    color: #e8c66b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="marca">SIAA</div>
+    <h1>Achados Inteligentes</h1>
+    <p class="subtitulo">
+        Sua central de achadinhos da Shopee<br>
+        Casa • Beleza • Moda
+    </p>
+</header>
+
+<main>
+
+    <input
+        type="search"
+        id="busca"
+        aria-label="Pesquisar produto"
+        placeholder="Digite o nome ou código do produto..."
+    >
+
+    <div class="categorias">
+        <button class="ativo" data-cat="Todos">Todos</button>
+        <button data-cat="Casa">Casa</button>
+        <button data-cat="Beleza">Beleza</button>
+        <button data-cat="Moda">Moda</button>
+    </div>
+
+    <p class="aviso">
+        #Publicidade — Podemos receber comissão
+        pelas compras realizadas através dos nossos
+        links de afiliada.
+    </p>
+
+    <div id="produtos" class="produtos"></div>
+
+    <p id="resultado" role="status"></p>
+
+    <p class="aviso">
+        Os preços, descontos e a disponibilidade
+        podem mudar. Confira as condições diretamente
+        na Shopee antes de comprar.
+    </p>
+
+</main>
+
+<footer>
+    <p>SIAA — Achados Inteligentes</p>
+    <a href="index.html">Início</a> |
+    <a href="termos.html">Termos de Serviço</a> |
+    <a href="privacidade.html">Privacidade</a>
+</footer>
+
+<script>
+
+let produtos = [
+    {
+        codigo: "PANELAS",
+        nome: "Jogo de Panelas 10 Peças Antiaderente",
+        categoria: "Casa",
+        imagem: "",
+        link: "https://s.shopee.com.br/5LEUPoSLFI"
+    }
+];
+
+let categoria = "Todos";
+
+function normalizar(texto) {
+    return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
+
+function urlSegura(valor) {
+    try {
+        const url = new URL(valor);
+        return url.protocol === "https:" ? url.href : "";
+    } catch {
+        return "";
+    }
+}
+
+function mostrarProdutos() {
+
+    const busca = normalizar(
+        document.getElementById("busca").value
+    );
+
+    const lista = document.getElementById("produtos");
+    lista.replaceChildren();
+
+    const filtrados = produtos.filter(p => {
+
+        const texto = normalizar(
+            p.nome + " " + p.codigo + " " + p.categoria
+        );
+
+        return texto.includes(busca) &&
+            (categoria === "Todos" ||
+             p.categoria === categoria);
+
+    });
+
+    filtrados.forEach(p => {
+
+        const card = document.createElement("article");
+        card.className = "produto";
+
+        const imagem = urlSegura(p.imagem);
+
+        if (imagem) {
+            const foto = document.createElement("img");
+            foto.src = imagem;
+            foto.alt = p.nome;
+            foto.loading = "lazy";
+            foto.onerror = () => foto.remove();
+            card.appendChild(foto);
+        }
+
+        const codigo = document.createElement("div");
+        codigo.className = "codigo";
+        codigo.textContent = "CÓDIGO: " + p.codigo;
+
+        const nome = document.createElement("h2");
+        nome.textContent = p.nome;
+
+        const preco = document.createElement("p");
+        preco.className = "preco";
+        preco.textContent = "Confira o preço atualizado na Shopee";
+
+        card.append(codigo, nome, preco);
+
+        const link = urlSegura(p.link);
+
+        if (link) {
+            const botao = document.createElement("a");
+            botao.className = "comprar";
+            botao.href = link;
+            botao.target = "_blank";
+            botao.rel = "noopener noreferrer sponsored";
+            botao.textContent = "Conferir oferta na Shopee";
+            card.appendChild(botao);
+        }
+
+        lista.appendChild(card);
+
+    });
+
+    document.getElementById("resultado").textContent =
+        filtrados.length === 0
+        ? "Nenhum produto encontrado nesta categoria ou pesquisa."
+        : filtrados.length + " produto(s) encontrado(s).";
+}
+
+document.querySelectorAll("[data-cat]").forEach(botao => {
+
+    botao.addEventListener("click", () => {
+
+        categoria = botao.dataset.cat;
+
+        document.querySelectorAll("[data-cat]")
+            .forEach(b => b.classList.remove("ativo"));
+
+        botao.classList.add("ativo");
+
+        mostrarProdutos();
+
+    });
+
+});
+
+document.getElementById("busca")
+    .addEventListener("input", mostrarProdutos);
+
+const parametros = new URLSearchParams(window.location.search);
+
+document.getElementById("busca").value =
+    parametros.get("produto") || "";
+
+mostrarProdutos();
+
+async function carregarCatalogo() {
+
+    try {
+        const resposta = await fetch(
+            "produtos.json",
+            { cache: "no-store" }
+        );
+
+        if (!resposta.ok) return;
+
+        const dados = await resposta.json();
+
+        if (Array.isArray(dados)) {
+            produtos = dados.filter(p =>
+                p &&
+                typeof p.nome === "string" &&
+                typeof p.codigo === "string" &&
+                urlSegura(p.link)
+            );
+
+            mostrarProdutos();
+        }
+
+    } catch {
+        console.log("Utilizando catálogo inicial.");
+    }
+}
+
+carregarCatalogo();
+
+</script>
+
+</body>
+</html>
