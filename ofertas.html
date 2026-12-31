@@ -145,6 +145,15 @@ footer {
 footer a {
     color: #e8c66b;
 }
+
+.produto {display:flex;flex-direction:column;gap:8px;min-width:0;background:linear-gradient(145deg,#24211c,#181818);}
+.produto h2 {margin:6px 0;font-size:18px;line-height:1.35;}
+.produto .comprar {margin-top:auto;}
+.produto .preco {margin:4px 0;}
+.produtos {grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));}
+header {background:linear-gradient(120deg,#080808,#292318);}
+.marca {font-size:36px;} .meta {color:#e8c66b;font-size:13px;}
+#ordem {background:#202020;color:#fff;border:1px solid #d4af37;padding:10px;border-radius:8px;max-width:100%;}
 </style>
 </head>
 
@@ -181,6 +190,7 @@ footer a {
         links de afiliada.
     </p>
 
+    <label for="ordem">Ordenar: </label><select id="ordem"><option value="relevancia">Relevância</option><option value="vendas">Mais vendas informadas</option><option value="avaliacao">Avaliação</option></select><p></p>
     <div id="produtos" class="produtos"></div>
 
     <p id="resultado" role="status"></p>
@@ -225,7 +235,7 @@ function normalizar(texto) {
 function urlSegura(valor) {
     try {
         const url = new URL(valor);
-        return url.protocol === "https:" ? url.href : "";
+        return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
     } catch {
         return "";
     }
@@ -252,12 +262,14 @@ function mostrarProdutos() {
 
     });
 
+    const ordem = document.getElementById("ordem").value;
+    filtrados.sort((a,b)=>(Number(b[ordem])||0)-(Number(a[ordem])||0));
     filtrados.forEach(p => {
 
         const card = document.createElement("article");
         card.className = "produto";
 
-        const imagem = urlSegura(p.imagem);
+        const imagem = p.imagem_autorizada === true ? urlSegura(p.imagem) : "";
 
         if (imagem) {
             const foto = document.createElement("img");
@@ -273,17 +285,25 @@ function mostrarProdutos() {
         codigo.textContent = "CÓDIGO: " + p.codigo;
 
         const nome = document.createElement("h2");
-        nome.textContent = p.nome;
+        nome.textContent = p.nome.length > 72 ? p.nome.slice(0,72).replace(/\s+\S*$/, "") + "…" : p.nome;
+        nome.title = p.nome;
 
         const preco = document.createElement("p");
         preco.className = "preco";
         preco.textContent = "Confira o preço atualizado na Shopee";
 
         card.append(codigo, nome, preco);
+        if (typeof p.preco === "number" && p.preco > 0 && /^\d{4}-\d{2}-\d{2}/.test(p.consulta || "")) {
+            preco.textContent = "A partir de " + p.preco.toLocaleString("pt-BR", {style:"currency",currency:"BRL"}) + " • consulta " + p.consulta.slice(0,10).split("-").reverse().join("/");
+        }
+        if (typeof p.avaliacao === "number" && p.avaliacao > 0 && p.avaliacao <= 5) {
+            const meta = document.createElement("p"); meta.className="meta";
+            meta.textContent = "★ " + p.avaliacao.toLocaleString("pt-BR") + (Number.isFinite(p.vendas) ? " · " + p.vendas + " vendas informadas" : ""); card.appendChild(meta);
+        }
 
         const link = urlSegura(p.link);
 
-        if (link) {
+        if (link && new URL(link).hostname === "s.shopee.com.br") {
             const botao = document.createElement("a");
             botao.className = "comprar";
             botao.href = link;
@@ -323,6 +343,8 @@ document.querySelectorAll("[data-cat]").forEach(botao => {
 document.getElementById("busca")
     .addEventListener("input", mostrarProdutos);
 
+document.getElementById("ordem").addEventListener("change", mostrarProdutos);
+
 const parametros = new URLSearchParams(window.location.search);
 
 document.getElementById("busca").value =
@@ -338,7 +360,7 @@ async function carregarCatalogo() {
             { cache: "no-store" }
         );
 
-        if (!resposta.ok) return;
+        if (!resposta.ok) throw new Error("Catálogo indisponível");
 
         const dados = await resposta.json();
 
@@ -354,7 +376,7 @@ async function carregarCatalogo() {
         }
 
     } catch {
-        console.log("Utilizando catálogo inicial.");
+        document.getElementById("resultado").textContent = "Não foi possível atualizar o catálogo. Tente novamente mais tarde.";
     }
 }
 
