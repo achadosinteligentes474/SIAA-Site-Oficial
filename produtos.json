@@ -64,5 +64,53 @@
     "vendas": 68,
     "consulta": "2026-12-31T19:15:17",
     "relevancia": 57
+  },
+  {
+    "codigo": "ACHADO92",
+    "nome": "Papete Menina Sandália Infantil Feminina Laço e Perola Delicada",
+    "categoria": "Moda",
+    "descricao": "Confira o preço atualizado na Shopee",
+    "link": "https://s.shopee.com.br/115hlGn4Hw",
+    "preco": 62.99,
+    "avaliacao": 4.9,
+    "vendas": 245,
+    "consulta": "2026-12-31T20:15:52",
+    "relevancia": 81
+  },
+  {
+    "codigo": "ACHADO93",
+    "nome": "Sandália Rasteira Feminina Dakota Tiras Brilhos Original",
+    "categoria": "Moda",
+    "descricao": "Confira o preço atualizado na Shopee",
+    "link": "https://s.shopee.com.br/1DAZQqsJq",
+    "preco": 78.9,
+    "avaliacao": 4.9,
+    "vendas": 54,
+    "consulta": "2026-12-31T20:15:52",
+    "relevancia": 77
+  },
+  {
+    "codigo": "ACHADO94",
+    "nome": "Sandália Modare Feminina Confortável – Conforto, Estilo e Bem-Estar em Cada Passo",
+    "categoria": "Moda",
+    "descricao": "Confira o preço atualizado na Shopee",
+    "link": "https://s.shopee.com.br/BWaljqEyt",
+    "preco": 124.48,
+    "avaliacao": 4.9,
+    "vendas": 57,
+    "consulta": "2026-12-31T20:15:52",
+    "relevancia": 75
+  },
+  {
+    "codigo": "ACHADO88",
+    "nome": "10, 6 ou 3 Pentes Escova Reta/ Jacaré / Bom Para Cabeleireiro Escova Pentear Cabelos",
+    "categoria": "Beleza",
+    "descricao": "Confira o preço atualizado na Shopee",
+    "link": "https://s.shopee.com.br/20yEx6EsMQ",
+    "preco": 16.99,
+    "avaliacao": 4.9,
+    "vendas": 52,
+    "consulta": "2026-12-31T20:15:45",
+    "relevancia": 61
   }
 ]
