@@ -112,5 +112,41 @@
     "vendas": 52,
     "consulta": "2026-12-31T20:15:45",
     "relevancia": 61
+  },
+  {
+    "codigo": "MOCHILA107",
+    "nome": "Kit Mochila Rodinha Feminina Sereia Desenho Moderna Juvenil Escolar Lancheira Térmica Estojo",
+    "categoria": "Moda",
+    "descricao": "Confira o preço atualizado na Shopee",
+    "link": "https://s.shopee.com.br/50bqa8PO4r",
+    "preco": 289.9,
+    "avaliacao": 4.9,
+    "vendas": 126,
+    "consulta": "2026-12-31T21:16:14",
+    "relevancia": 71
+  },
+  {
+    "codigo": "ORGANIZADOR112",
+    "nome": "Kit 10 Colmeia Organizadora de Gavetas para bebê/calcinha/cuecas Premium - Maison Plus",
+    "categoria": "Casa",
+    "descricao": "Confira o preço atualizado na Shopee",
+    "link": "https://s.shopee.com.br/2BHfDXkoEb",
+    "preco": 69.89,
+    "avaliacao": 4.9,
+    "vendas": 123,
+    "consulta": "2026-12-31T21:16:00",
+    "relevancia": 71
+  },
+  {
+    "codigo": "ACHADO102",
+    "nome": "12 Esponja Para Maquiagem/Esponja de Rosto Facial Maquiagem Base e Corretivo/COM CAIXAS",
+    "categoria": "Beleza",
+    "descricao": "Confira o preço atualizado na Shopee",
+    "link": "https://s.shopee.com.br/Lq11Xlt6Z",
+    "preco": 40.0,
+    "avaliacao": 4.9,
+    "vendas": 59,
+    "consulta": "2026-12-31T21:06:49",
+    "relevancia": 62
   }
 ]
